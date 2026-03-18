@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bhagya’s Bouquet Craft | 2026</title>
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     
     <style>
@@ -20,34 +22,64 @@
             --whatsapp-color: #25D366;
         }
 
-        /* --- LAYOUT --- */
+        /* --- BASIC SETUP --- */
         html, body { margin: 0; padding: 0; height: 100%; font-size: 15px; width: 100%; overflow-x: hidden; }
-        body { font-family: 'Lato', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; padding-top: calc(var(--header-height) + var(--nav-height)); display: flex; flex-direction: column; transition: padding-top 0.3s ease; }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: calc(var(--header-height) + var(--nav-height)); 
+            display: flex; flex-direction: column;
+            transition: padding-top 0.3s ease;
+        }
         body.sub-nav-active { padding-top: calc(var(--header-height) + var(--nav-height) + var(--sub-nav-height)); }
 
-        header { position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height); background: var(--white); display: flex; justify-content: space-between; align-items: center; padding: 0 5%; box-sizing: border-box; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1010; perspective: 1000px; }
+        /* --- FIXED HEADER & NAV --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height);
+            background: var(--white); display: flex; justify-content: space-between;
+            align-items: center; padding: 0 5%; box-sizing: border-box;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1010; perspective: 1000px;
+        }
         .brand-container h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin: 0; }
         .brand-container p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: var(--primary-color); margin: 0; }
 
-        .profile-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color); cursor: pointer; transition: transform 0.1s; }
+        .profile-logo {
+            width: 60px; height: 60px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--primary-color); cursor: pointer; transition: transform 0.1s;
+        }
         .flipping { animation: flipEffect 1s ease-in-out; }
         @keyframes flipEffect { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
 
-        nav#mainNav { position: fixed; top: var(--header-height); left: 0; width: 100%; height: var(--nav-height); background: #fdfdfd; border-bottom: 1px solid #eee; display: flex; justify-content: center; align-items: center; z-index: 1005; }
+        nav#mainNav {
+            position: fixed; top: var(--header-height); left: 0; width: 100%; height: var(--nav-height);
+            background: #fdfdfd; border-bottom: 1px solid #eee; display: flex;
+            justify-content: center; align-items: center; z-index: 1005;
+        }
         nav#mainNav a { margin: 0 15px; text-decoration: none; color: var(--text-dark); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1.2px; cursor: pointer; transition: 0.3s; }
         nav#mainNav a.active { color: var(--accent-color); border-bottom: 2px solid var(--accent-color); }
         .admin-nav-item { display: none; }
 
-        .sub-bar { position: fixed; top: calc(var(--header-height) + var(--nav-height)); left: 0; width: 100%; height: var(--sub-nav-height); background: var(--white); z-index: 1000; border-bottom: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.02); display: none; }
+        .sub-bar {
+            position: fixed; top: calc(var(--header-height) + var(--nav-height));
+            left: 0; width: 100%; height: var(--sub-nav-height);
+            background: var(--white); z-index: 1000; border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02); display: none; 
+        }
         #homeBar { grid-template-columns: 1fr 1fr 1fr; }
         #exploreBar { grid-template-columns: 1fr 1fr; }
         .sub-bar button { background: none; border: none; font-family: 'Playfair Display', serif; font-size: 0.9rem; cursor: pointer; color: #888; height: 100%; }
         .sub-bar button.active { color: var(--accent-color); background: #fafafa; font-weight: bold; }
 
-        /* --- PRODUCT UI --- */
+        /* --- PRODUCT CARDS --- */
         .container { width: 90%; max-width: 1100px; margin: 0 auto; }
         .fav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 20px 0; }
-        .product-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: left; position: relative; border: 1px solid #eee; display: flex; flex-direction: column; cursor: pointer; }
+        .product-card { 
+            background: var(--white); border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: left; position: relative;
+            border: 1px solid #eee; display: flex; flex-direction: column; cursor: pointer;
+        }
         .product-card img { width: 100%; height: 260px; object-fit: cover; background: #f0f0f0; }
         .product-card .info { padding: 15px; flex-grow: 1; }
         .product-card h4 { font-family: 'Playfair Display', serif; margin: 0; font-size: 1.2rem; }
@@ -58,7 +90,7 @@
         .est-price { text-decoration: line-through; color: #aaa; font-size: 0.8rem; }
         .act-price { font-weight: bold; color: #222; font-size: 1rem; }
 
-        .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 15px; }
         .mini-badge { font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: bold; }
         .bg-cat { background: #f0f4f0; color: var(--primary-color); }
         .bg-rare { background: #fff5e6; color: #d48806; }
@@ -69,9 +101,9 @@
         .btn-user { background: var(--primary-color); color: white; }
         .btn-admin { background: #333; color: white; }
 
-        /* --- ADMIN CREATE POST & ANALYSIS --- */
-        .admin-form-container { display: flex; flex-direction: column; gap: 30px; margin: 20px auto; align-items: center; width: 95%; max-width: 650px; }
-        .form-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); width: 100%; box-sizing: border-box; text-align: left; }
+        /* --- ADMIN FORM --- */
+        .admin-form-container { display: flex; flex-direction: column; gap: 30px; margin: 20px auto; align-items: center; width: 100%; }
+        .form-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); width: 100%; max-width: 600px; box-sizing: border-box; text-align: left; }
         .form-group { margin-bottom: 15px; position: relative; }
         .form-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.85rem; }
         .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
@@ -82,22 +114,24 @@
         .stat-card { background: white; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color); }
         .stat-card.full-width { grid-column: span 2; border-top: 4px solid var(--accent-color); }
 
-        /* --- WHATSAPP & SOCIALS --- */
+        /* --- WHATSAPP LOGO --- */
         #whatsapp-widget { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: var(--whatsapp-color); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); cursor: grab; z-index: 9999; }
-        .social-box { background: white; border-radius: 20px; padding: 40px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
-        .social-box i { font-size: 3.5rem; margin-bottom: 15px; }
 
-        /* --- MODALS --- */
+        /* --- MODALS (ADJUSTED FOR THINNESS) --- */
         .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); overflow-y: auto; padding: 20px 0; }
-        .modal-card { background: white; width: 90%; max-width: 480px; margin: 30px auto; padding: 30px; border-radius: 20px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-        .modal-icon { width: 75px; height: 75px; border-radius: 50%; border: 3px solid var(--primary-color); margin-bottom: 12px; }
-        .order-summary-header { background: #f8f8f8; padding: 15px; border-radius: 12px; margin-bottom: 20px; display: flex; gap: 15px; align-items: center; text-align: left; }
-        .order-summary-header img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; }
-        .eye-btn { position: absolute; right: 15px; top: 38px; cursor: pointer; border: none; background: none; font-size: 1.2rem; color: #999; }
-        .empty-msg { padding: 80px 20px; text-align: center; font-style: italic; color: #aaa; font-size: 1.2rem; grid-column: 1 / -1; }
+        
+        /* Thinner Cards per command */
+        .modal-card { background: white; width: 85%; max-width: 380px; margin: 30px auto; padding: 25px; border-radius: 20px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        
+        .modal-icon { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--primary-color); margin-bottom: 12px; object-fit: cover; }
+        .eye-btn { position: absolute; right: 15px; top: 35px; cursor: pointer; border: none; background: none; font-size: 1.2rem; color: #999; }
 
-        footer { background: #000000; color: #ffffff; padding: 50px 0; text-align: center; width: 100%; margin-top: auto; }
-        .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.8rem; display: block; }
+        .order-summary-header { background: #f8f8f8; padding: 12px; border-radius: 10px; margin-bottom: 15px; display: flex; gap: 12px; align-items: center; text-align: left; }
+        .order-summary-header img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+
+        .empty-msg { padding: 80px 20px; text-align: center; font-style: italic; color: #aaa; font-size: 1.2rem; grid-column: 1 / -1; }
+        footer { background: #000000; color: #ffffff; padding: 45px 0; text-align: center; width: 100%; margin-top: auto; }
+        .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.8rem; display: block; margin-bottom: 10px; }
 
         .page-section { display: none; padding-bottom: 60px; animation: fadeIn 0.4s ease; flex: 1 0 auto; }
         .page-section.active { display: block; }
@@ -113,6 +147,7 @@
             <h1>Bhagya’s Bouquet Craft</h1>
             <p>Made by Hand with Love ❤️</p>
         </div>
+        <!-- Command: Single Flip | Double Admin -->
         <img id="adminIcon" src="icon01.png" alt="Admin" class="profile-logo" onclick="triggerFlip()" ondblclick="openSecretAdmin()">
     </header>
 
@@ -129,7 +164,7 @@
         <i class="fab fa-whatsapp"></i>
     </div>
 
-    <!-- SUB-NAVBARS -->
+    <!-- SUB-BARS -->
     <div id="homeBar" class="sub-bar">
         <button onclick="showSubContent('home', 'fav-bouquets')" id="btn-fav-bouquets">Bouquets</button>
         <button onclick="showSubContent('home', 'fav-crafts')" id="btn-fav-crafts">Handmade Crafts</button>
@@ -148,20 +183,19 @@
             <div id="sold-products" class="sub-content"><div class="fav-grid" id="soldGrid"></div></div>
         </div>
     </section>
-
     <section id="explore" class="page-section">
         <div class="container">
             <div id="all-bouquets" class="sub-content"><div class="fav-grid" id="allBouquetGrid"></div></div>
             <div id="all-crafts" class="sub-content"><div class="fav-grid" id="allCraftGrid"></div></div>
         </div>
     </section>
+
     <section id="about" class="page-section">
         <div class="container" style="padding:40px 0; text-align: center;">
             <h2 style="font-family:'Playfair Display'; border-bottom: 2px solid var(--accent-color); display: inline-block; padding-bottom: 10px;">Our Maker's Story</h2>
-            <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-top: 30px; text-align: justify; color: #555;">
+            <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-top: 30px; text-align: justify; color: #555;">
                 <p style="font-size: 1.1rem; line-height: 1.8;">
                     Hi, I'm Bhagya. Flowers and crafting have been my happy place since childhood - growing up, I'd spend hours arranging flowers and making little gifts for family and friends. That joy never faded, and I started making bouquets and handmade crafts with love, which quickly turned into a way to spread joy to others too. 
-                    <br><br>
                     Every petal, every thread, every detail is a part of me ❤️. I'm <strong>Bhagyashree Moran</strong>, the maker behind Bhagya's Bouquet Craft – we make moments with love, by hand. Whether it's a bouquet for a special occasion or a small handmade token, each piece is crafted with the same love I'd put into something for someone I care about. That's the spirit of Bhagya's Bouquet Craft 😊.
                 </p>
             </div>
@@ -174,18 +208,18 @@
                 <i class="fab fa-facebook fb-color"></i>
                 <h3>Join us on Facebook</h3>
                 <p>Join us on Facebook for the latest updates on new creations, behind-the-scenes peeks, and special offers! Let's connect and spread joy together 😊.</p>
-                <a href="https://www.facebook.com/bhagyashree.moran.151063" target="_blank" style="background:#1877F2; color:white; padding:10px 25px; border-radius:20px; text-decoration:none;">Open Facebook</a>
+                <a href="https://www.facebook.com/bhagyashree.moran.151063" target="_blank" style="background:#1877F2; color:white; padding:10px 25px; border-radius:20px; text-decoration:none; font-weight:bold;">OPEN FACEBOOK</a>
             </div>
             <div class="social-box">
                 <i class="fab fa-instagram ig-color"></i>
                 <h3>Join us on Instagram</h3>
                 <p>Follow us on Instagram for daily doses of blooms, crafts, and joy! Let's spread happiness together 🌸.</p>
-                <a href="https://www.instagram.com/sankar_moran_?igsh=MW82bWNzMXgydXlkag==" target="_blank" style="background:#E4405F; color:white; padding:10px 25px; border-radius:20px; text-decoration:none;">Open Instagram</a>
+                <a href="https://www.instagram.com/sankar_moran_?igsh=MW82bWNzMXgydXlkag==" target="_blank" style="background:#E4405F; color:white; padding:10px 25px; border-radius:20px; text-decoration:none; font-weight:bold;">OPEN INSTAGRAM</a>
             </div>
         </div>
     </section>
 
-    <!-- ADMIN CREATE POST -->
+    <!-- ADMIN DASHBOARD -->
     <section id="create-post" class="page-section">
         <div class="container" style="text-align:center;">
             <div class="admin-form-container">
@@ -195,21 +229,16 @@
                         <div id="prevAvail" class="avail-badge">Single Piece</div>
                         <img id="prevImg" src="" alt="Overview">
                         <div class="info">
-                            <h4 id="prevName">Product Name</h4>
-                            <p id="prevDesc" class="desc">Description...</p>
+                            <h4 id="prevName">Product Name</h4><p id="prevDesc" class="desc">Description here...</p>
                             <div class="price-line"><span id="prevDisc" class="disc-percent"></span><span id="prevEst" class="est-price"></span><span id="prevAct" class="act-price">₹0</span></div>
-                            <div class="badge-row">
-                                <span id="prevBadgeCat" class="mini-badge bg-cat">Bouquet</span>
-                                <span id="prevBadgeRare" class="mini-badge bg-rare">Rare Piece</span>
-                                <span id="prevBadgeQual" class="mini-badge bg-qual">Best Quality</span>
-                            </div>
+                            <div class="badge-row"><span id="prevBadgeCat" class="mini-badge bg-cat">Bouquet</span><span id="prevBadgeRare" class="mini-badge bg-rare">Rare Piece</span><span id="prevBadgeQual" class="mini-badge bg-qual">Best Quality</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="form-card">
-                    <div class="form-group"><label>Main Image URL</label><input type="text" id="mainImgUrl" placeholder="Image Link" oninput="syncPreview()"></div>
+                    <div class="form-group"><label>Product Main Image</label><input type="file" id="mainImgInput" accept="image/*" onchange="previewMainImage(this)"></div>
                     <div class="form-group"><label>Product Name</label><input type="text" id="postNameInput" oninput="syncPreview()"></div>
-                    <div class="form-group"><label>Description</label><textarea id="postDescInput" rows="2" oninput="syncPreview()"></textarea></div>
+                    <div class="form-group"><label>Product Description</label><textarea id="postDescInput" rows="2" oninput="syncPreview()"></textarea></div>
                     <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;"><label>Est. Price</label><label>Act. Price</label><input type="number" id="estPriceInput" oninput="syncPreview()"><input type="number" id="actPriceInput" oninput="syncPreview()"></div>
                     <div class="form-group"><label>Category</label><select id="catInput" onchange="syncPreview()"><option value="bouquet">Bouquet</option><option value="handmade craft">Handmade Craft</option></select></div>
                     <div class="checkbox-group"><input type="checkbox" id="favInput" onchange="syncPreview()"> <label>Mark as All Time Favourite</label></div>
@@ -219,7 +248,7 @@
         </div>
     </section>
 
-    <!-- ADMIN ANALYSIS -->
+    <!-- ANALYSIS -->
     <section id="analysis" class="page-section">
         <div class="container">
             <div class="analysis-grid">
@@ -235,46 +264,12 @@
         </div>
     </section>
 
-    <!-- PRODUCT DETAIL POPUP -->
-    <div id="detailModal" class="modal">
-        <div class="modal-card">
-            <div id="detailContent" style="background:white; text-align: left;">
-                <!-- Content Injected -->
-            </div>
-            <button class="card-btn btn-user" style="border-radius:8px; margin-top:15px;" onclick="openOrderFormFromDetail()">Complete Order</button>
-            <button class="card-btn" style="margin-top:10px; background:#f5f5f5;" onclick="closeModals()">Close</button>
-        </div>
-    </div>
-
-    <!-- ORDER FORM MODAL -->
-    <div id="orderModal" class="modal">
-        <div class="modal-card">
-            <div class="order-summary-header">
-                <img id="orderImg" src="" alt="">
-                <div>
-                    <h3 id="orderNameHeader" style="margin:0;"></h3>
-                    <p id="orderPriceHeader" style="margin:0; font-weight:bold; color:var(--primary-color);"></p>
-                </div>
-            </div>
-            <form onsubmit="handlePlaceOrder(event)">
-                <div class="form-group"><label>Your Full Name</label><input type="text" id="custName" required></div>
-                <div class="form-group"><label>Mobile Number</label><input type="tel" id="custTel" required></div>
-                <div class="form-group"><label>Delivery Address</label><textarea id="custAddr" required rows="2"></textarea></div>
-                <div id="offerWrap" class="form-group" style="display:none;">
-                    <label>Make Your Offer (INR)</label><select id="offerSelect"></select>
-                </div>
-                <button type="submit" class="card-btn btn-user" style="border-radius:8px; background:#25D366;"><i class="fab fa-whatsapp"></i> Place Order Now</button>
-                <button type="button" class="card-btn" style="margin-top:10px; background:#f5f5f5;" onclick="closeModals()">Close</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ADMIN LOGIN MODALS -->
+    <!-- ADMIN LOGIN -->
     <div id="loginModal" class="modal">
         <div class="modal-card">
             <img src="icon01.png" alt="Admin" class="modal-icon">
             <h2 style="font-family:'Playfair Display', serif; margin:0;">Bhagya’s Bouquet Craft</h2>
-            <p style="font-style:italic; color:var(--primary-color); margin-bottom:25px;">Made by Hand with Love ❤️</p>
+            <p style="font-style:italic; color:var(--primary-color); margin-bottom:20px;">Made by Hand with Love ❤️</p>
             <div id="loginFormArea">
                 <div class="form-group"><label>Username</label><input type="text" id="adminUser" placeholder="Username"></div>
                 <div class="form-group" style="position:relative;"><label>Password</label><input type="password" id="adminPass" placeholder="Password"><button class="eye-btn" onclick="togglePass('adminPass')">👁️</button></div>
@@ -296,6 +291,38 @@
         </div>
     </div>
 
+    <!-- THIN PRODUCT DETAIL MODAL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-card">
+            <div id="detailContent" style="background:white; text-align: left;"></div>
+            <button class="card-btn btn-user" style="border-radius:8px; margin-top:15px;" onclick="openOrderFormFromDetail()">Complete Order</button>
+            <button class="card-btn" style="margin-top:10px; background:#f5f5f5;" onclick="closeModals()">Close</button>
+        </div>
+    </div>
+
+    <!-- THIN ORDER FORM MODAL -->
+    <div id="orderModal" class="modal">
+        <div class="modal-card">
+            <div class="order-summary-header">
+                <img id="orderImg" src="" alt="">
+                <div>
+                    <h3 id="orderNameHeader" style="margin:0; font-size:1.1rem;"></h3>
+                    <p id="orderPriceHeader" style="margin:0; font-weight:bold; color:var(--primary-color);"></p>
+                </div>
+            </div>
+            <form onsubmit="handlePlaceOrder(event)">
+                <div class="form-group"><label>Your Full Name</label><input type="text" id="custName" required></div>
+                <div class="form-group"><label>Mobile Number</label><input type="tel" id="custTel" required></div>
+                <div class="form-group"><label>Delivery Address</label><textarea id="custAddr" required rows="2"></textarea></div>
+                <div id="offerWrap" class="form-group" style="display:none;">
+                    <label>Make Your Offer (INR)</label><select id="offerSelect"></select>
+                </div>
+                <button type="submit" class="card-btn btn-user" style="border-radius:8px; background:#25D366;"><i class="fab fa-whatsapp"></i> Place Order Now</button>
+                <button type="button" class="card-btn" style="margin-top:10px; background:#f5f5f5;" onclick="closeModals()">Back</button>
+            </form>
+        </div>
+    </div>
+
     <footer>
         <span class="footer-brand">Bhagya’s Bouquet Craft</span>
         <span>Handcrafted with love ❤️ &copy; 2026</span>
@@ -304,21 +331,13 @@
             <a href="https://www.facebook.com/bhagyashree.moran.151063" target="_blank" style="color:white; font-size:1.4rem;"><i class="fab fa-facebook-f"></i></a>
         </div>
     </footer>
-
     <script>
         const WA_NUMBER = "916002268102";
         let isLoggedIn = false, isFlipping = false, activeP = null;
         let products = JSON.parse(localStorage.getItem('bhagya_products')) || [
-            { id: 101, name: "Sample Pink Bouquet", desc: "A timeless creation of love.", cat: "bouquet", fav: true, sold: false, est: 1200, act: 899, img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=500" }
+            { id: 101, name: "Luxury Red Bouquet", desc: "A premium handcrafted bouquet.", cat: "bouquet", fav: true, sold: false, est: 1500, act: 1299, img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=500" }
         ];
-        // --- DRAGGABLE ---
-        let dragWA = document.getElementById("whatsapp-widget"), waActive = false, waX, waY, waOffX = 0, waOffY = 0;
-        function dragStart(e) { if(e.type==="touchstart"){ waX=e.touches[0].clientX-waOffX; waY=e.touches[0].clientY-waOffY; } else { waX=e.clientX-waOffX; waY=e.clientY-waOffY; } if(e.target===dragWA || dragWA.contains(e.target)) waActive=true; }
-        function dragEnd() { waActive=false; }
-        function dragMove(e) { if(waActive) { e.preventDefault(); let x,y; if(e.type==="touchmove"){ x=e.touches[0].clientX-waX; y=e.touches[0].clientY-waY; } else { x=e.clientX-waX; y=e.clientY-waY; } waOffX=x; waOffY=y; dragWA.style.transform=`translate3d(${x}px, ${y}px, 0)`; } }
-        document.addEventListener("mousemove", dragMove); document.addEventListener("mouseup", dragEnd); document.addEventListener("touchmove", dragMove, {passive:false}); document.addEventListener("touchend", dragEnd);
 
-        // --- RENDER ENGINE ---
         function renderGrids() {
             const map = { 'homeBouquetGrid': p => p.cat==='bouquet' && p.fav && !p.sold, 'homeCraftGrid': p => p.cat==='handmade craft' && p.fav && !p.sold, 'soldGrid': p => p.sold, 'allBouquetGrid': p => p.cat==='bouquet' && !p.sold, 'allCraftGrid': p => p.cat==='handmade craft' && !p.sold };
             for (let id in map) {
@@ -333,40 +352,18 @@
         function createCardHTML(p) {
             const disc = p.est > p.act ? Math.round(((p.est-p.act)/p.est)*100) : 0;
             const btnTxt = p.sold ? (isLoggedIn ? "Live Again" : "Request to Make") : (isLoggedIn ? (p.fav ? "Mark as all Sold" : "Mark as Sold") : "Book Now");
-            return `
-            <div class="product-card" onclick="openDetailPopup(${p.id})">
-                <div class="avail-badge">${p.fav?'Multiple Available':'Single Piece'}</div>
-                <img src="${p.img}">
-                <div class="info">
-                    <h4>${p.name}</h4><p class="desc">${p.desc}</p>
-                    <div class="price-line">${disc?`<span class="disc-percent">${disc}% OFF</span>`:''}${disc?`<span class="est-price">₹${p.est}</span>`:''}<span class="act-price">₹${p.act}</span></div>
-                    <div class="badge-row">
-                        <span class="mini-badge bg-cat">${p.cat}</span>
-                        <span class="mini-badge bg-rare">${p.fav?'Common':'Rare'} Piece</span>
-                        <span class="mini-badge bg-qual">${p.est>1000?'Premium':'Best Quality'}</span>
-                    </div>
-                </div>
-                <button class="card-btn ${isLoggedIn?'btn-admin':'btn-user'}" onclick="event.stopPropagation(); handleAction(${p.id})">${btnTxt}</button>
-            </div>`;
+            return `<div class="product-card" onclick="openDetailPopup(${p.id})"><div class="avail-badge">${p.fav?'Multiple Available':'Single Piece'}</div><img src="${p.img}"><div class="info"><h4>${p.name}</h4><p class="desc">${p.desc}</p><div class="price-line">${disc?`<span class="disc-percent">${disc}% OFF</span>`:''}${disc?`<span class="est-price">₹${p.est}</span>`:''}<span class="act-price">₹${p.act}</span></div><div class="badge-row"><span class="mini-badge bg-cat">${p.cat}</span><span class="mini-badge bg-rare">${p.fav?'Common':'Rare'} Piece</span><span class="mini-badge bg-qual">${p.est>1000?'Premium':'Best Quality'}</span></div></div><button class="card-btn ${isLoggedIn?'btn-admin':'btn-user'}" onclick="event.stopPropagation(); handleAction(${p.id})">${btnTxt}</button></div>`;
         }
 
-        // --- ORDER LOGIC ---
         function openDetailPopup(id) {
             activeP = products.find(x => x.id == id);
             const disc = activeP.est > activeP.act ? Math.round(((activeP.est-activeP.act)/activeP.est)*100) : 0;
             document.getElementById('detailContent').innerHTML = `
                 <img src="${activeP.img}" style="width:100%; border-radius:10px;">
-                <h2 style="font-family:'Playfair Display'; margin-top:15px;">${activeP.name}</h2>
+                <h2 style="font-family:'Playfair Display'; margin-top:15px; font-size:1.4rem;">${activeP.name}</h2>
                 <p style="color:#777; font-size:0.9rem;">${activeP.desc}</p>
-                <div class="price-line">
-                    ${disc?`<span class="disc-percent">${disc}% OFF</span>`:''}
-                    <span class="act-price" style="font-size:1.5rem;">₹${activeP.act}</span>
-                </div>
-                <div class="badge-row">
-                    <span class="mini-badge bg-cat">${activeP.cat}</span>
-                    <span class="mini-badge bg-rare">${activeP.fav?'Common':'Rare'} Piece</span>
-                    <span class="mini-badge bg-qual">${activeP.est > 1000 ? 'Premium' : 'Best Quality'}</span>
-                </div>`;
+                <div class="price-line">${disc?`<span class="disc-percent">${disc}% OFF</span>`:''}<span class="act-price" style="font-size:1.4rem;">₹${activeP.act}</span></div>
+                <div class="badge-row"><span class="mini-badge bg-cat">${activeP.cat}</span><span class="mini-badge bg-rare">${activeP.fav?'Common':'Rare'} Piece</span><span class="mini-badge bg-qual">${activeP.est>1000?'Premium':'Best Quality'}</span></div>`;
             document.getElementById('detailModal').style.display = 'block';
         }
 
@@ -390,17 +387,14 @@
             e.preventDefault();
             const n = document.getElementById('custName').value, t = document.getElementById('custTel').value, a = document.getElementById('custAddr').value;
             const o = activeP.sold ? document.getElementById('offerSelect').value : null;
-            const deepLink = window.location.origin + window.location.pathname + "?id=" + activeP.id;
+            const link = window.location.origin + window.location.pathname + "?id=" + activeP.id;
             let m = `*NEW ORDER - BHAGYA'S BOUQUET CRAFT*%0A%0A*Product:* ${activeP.name}%0A*Description:* ${activeP.desc}%0A*Price:* ₹${activeP.act}%0A`;
             if(o) m += `*Offer:* ${o} INR%0A`;
-            m += `%0A*Customer:* ${n}%0A*Mobile:* ${t}%0A*Address:* ${a}%0A%0A*View Card:* ${deepLink}`;
+            m += `%0A*Customer:* ${n}%0A*Mobile:* ${t}%0A*Address:* ${a}%0A%0A*View Link:* ${link}`;
             window.open(`https://wa.me/${WA_NUMBER}?text=${m}`, '_blank');
             closeModals();
         }
 
-        function sendHelpWA() { if (waActive) return; window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello Bhagya Ma'am! I am a little Confused with Bhagya's Bouquet Craft. I need Your Help!")}`, '_blank'); }
-
-        // --- ADMIN HELPERS ---
         function triggerFlip() { if (isFlipping) return; isFlipping = true; const icon = document.getElementById('adminIcon'); icon.classList.add('flipping'); setTimeout(() => icon.src = "icon02.png", 250); setTimeout(() => icon.src = "icon01.png", 750); setTimeout(() => { icon.classList.remove('flipping'); isFlipping = false; }, 1000); }
         function openSecretAdmin() { document.getElementById('loginFormArea').style.display = isLoggedIn ? 'none' : 'block'; document.getElementById('logoutArea').style.display = isLoggedIn ? 'block' : 'none'; document.getElementById('loginModal').style.display = 'block'; }
         function attemptStep1() { if(document.getElementById('adminUser').value === "BhagyashreeS" && document.getElementById('adminPass').value === "Bhagya@06") { document.getElementById('loginModal').style.display = 'none'; document.getElementById('securityModal').style.display = 'block'; } else alert("Denied."); }
@@ -428,29 +422,31 @@
             document.querySelectorAll(`#${sec} .sub-content`).forEach(s => s.classList.remove('active'));
             document.querySelectorAll(`#${bar} button`).forEach(b => b.classList.remove('active'));
             document.getElementById(sub).classList.add('active');
-            const btn = document.getElementById('btn-' + sub); if(btn) btn.classList.add('active');
+            const btn = document.getElementById('btn-'+sub); if(btn) btn.classList.add('active');
         }
 
         function handleAction(id) { activeP = products.find(x => x.id === id); if(isLoggedIn) { activeP.sold = !activeP.sold; localStorage.setItem('bhagya_products', JSON.stringify(products)); renderGrids(); } else openOrderForm(activeP); }
+        function previewMainImage(input) { if (input.files && input.files[0]) { const reader = new FileReader(); reader.onload = (e) => { document.getElementById('prevImg').src = e.target.result; syncPreview(); }; reader.readAsDataURL(input.files[0]); } }
         function handlePublish() {
-            const n = document.getElementById('postNameInput').value, a = document.getElementById('actPriceInput').value, i = document.getElementById('mainImgUrl').value;
-            if(!n || !a || !i) { alert("Missing Data!"); return; }
-            products.push({ id: Date.now(), name: n, desc: document.getElementById('postDescInput').value, cat: document.getElementById('catInput').value, fav: document.getElementById('favInput').checked, sold: false, est: parseInt(document.getElementById('estPriceInput').value || 0), act: parseInt(a), img: i });
+            const n = document.getElementById('postNameInput').value, a = document.getElementById('actPriceInput').value, img = document.getElementById('prevImg').src;
+            if(!n || !a || !img || img.includes('Overview')) { alert("Data Incomplete!"); return; }
+            products.push({ id: Date.now(), name: n, desc: document.getElementById('postDescInput').value, cat: document.getElementById('catInput').value, fav: document.getElementById('favInput').checked, sold: false, est: parseInt(document.getElementById('estPriceInput').value || 0), act: parseInt(a), img: img });
             localStorage.setItem('bhagya_products', JSON.stringify(products));
-            alert("Published!"); renderGrids(); showSection('explore');
+            alert("Success!"); renderGrids(); showSection('explore');
         }
 
         function syncPreview() {
-            const n = document.getElementById('postNameInput').value || "Product Name", e = parseInt(document.getElementById('estPriceInput').value || 0), a = parseInt(document.getElementById('actPriceInput').value || 0), isFav = document.getElementById('favInput').checked, url = document.getElementById('mainImgUrl').value;
-            document.getElementById('prevName').innerText = n; document.getElementById('prevDesc').innerText = document.getElementById('postDescInput').value || "Description..."; document.getElementById('prevAct').innerText = "₹" + a; document.getElementById('prevImg').src = url; document.getElementById('prevAvail').innerText = isFav ? "Multiple Available" : "Single Piece";
+            const n = document.getElementById('postNameInput').value || "Product Name", e = parseInt(document.getElementById('estPriceInput').value || 0), a = parseInt(document.getElementById('actPriceInput').value || 0), isFav = document.getElementById('favInput').checked, cat = document.getElementById('catInput').value;
+            document.getElementById('prevName').innerText = n; document.getElementById('prevDesc').innerText = document.getElementById('postDescInput').value || "Description..."; document.getElementById('prevAct').innerText = "₹" + a; document.getElementById('prevAvail').innerText = isFav ? "Multiple Available" : "Single Piece";
             const disc = e > a && a > 0 ? Math.round(((e-a)/e)*100) : 0;
             document.getElementById('prevDisc').innerText = disc ? disc + "% OFF " : ""; document.getElementById('prevEst').innerText = disc ? "₹" + e : "";
             document.getElementById('prevBadgeRare').innerText = isFav ? "Common Piece" : "Rare Piece"; document.getElementById('prevBadgeQual').innerText = e > 1000 ? "Premium" : "Best Quality";
+            document.getElementById('prevBadgeCat').innerText = cat;
         }
 
         function updateAnalysis() {
             const p = products;
-            document.getElementById('statVisits').innerText = localStorage.getItem('v_count') || 0;
+            document.getElementById('statVisits').innerText = localStorage.getItem('s_v') || 0;
             document.getElementById('statFavB').innerText = p.filter(x => x.cat==='bouquet' && x.fav && !x.sold).length;
             document.getElementById('statFavC').innerText = p.filter(x => x.cat==='handmade craft' && x.fav && !x.sold).length;
             document.getElementById('statSingleB').innerText = p.filter(x => x.cat==='bouquet' && !x.fav && !x.sold).length;
@@ -460,12 +456,19 @@
             document.getElementById('statSold').innerText = p.filter(x => x.sold).length;
         }
 
+        // --- DRAGGABLE ---
+        let dragWA = document.getElementById("whatsapp-widget"), waActive = false, waX, waY, waOffX = 0, waOffY = 0;
+        function dragStart(e) { if(e.type==="touchstart"){ waX=e.touches[0].clientX-waOffX; waY=e.touches[0].clientY-waOffY; } else { waX=e.clientX-waOffX; waY=e.clientY-waOffY; } if(e.target===dragWA || dragWA.contains(e.target)) waActive=true; }
+        function dragEnd() { waActive=false; }
+        function dragMove(e) { if(waActive) { e.preventDefault(); let x,y; if(e.type==="touchmove"){ x=e.touches[0].clientX-waX; y=e.touches[0].clientY-waY; } else { x=e.clientX-waX; y=e.clientY-waY; } waOffX=x; waOffY=y; dragWA.style.transform=`translate3d(${x}px, ${y}px, 0)`; } }
+        document.addEventListener("mousemove", dragMove); document.addEventListener("mouseup", dragEnd); document.addEventListener("touchmove", dragMove, {passive:false}); document.addEventListener("touchend", dragEnd);
+        function sendHelpWA() { if (waActive) return; window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello Bhagya Ma'am! I am a little Confused with Bhagya's Bouquet Craft. I need Your Help!")}`, '_blank'); }
+
         window.onload = () => { 
-            let v = parseInt(localStorage.getItem('v_count') || 0) + 1; localStorage.setItem('v_count', v);
+            let v = parseInt(localStorage.getItem('s_v') || 0) + 1; localStorage.setItem('s_v', v);
             const urlParams = new URLSearchParams(window.location.search);
-            const deepId = urlParams.get('id');
-            renderGrids();
-            if(deepId) openDetailPopup(deepId); else showSection('home');
+            const dId = urlParams.get('id');
+            renderGrids(); if(dId) openDetailPopup(dId); else showSection('home');
         };
     </script>
 </body>
